@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>زمان و ئەدەبی کوردی 12ی ئاسانکراو — دیاری مامۆستا عمر احمد خدر</title>
+
+  <!-- iOS & iPadOS Native Standalone Web App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="کوردی 12ی ئاسانکراو" />
+  <meta name="theme-color" content="#062D27" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="زمان و ئەدەبی کوردی پۆلی ١٢ی ئامادەیی — دیاری مامۆستا عمر احمد خدر 07504466708 — بێ بابەتە تەرککراوەکان و ١٠٠٪ ئۆفلاین." />
+
+  <!-- Web App Manifest & Apple Touch Icons (iPhone + iPad + iPad Pro) -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+  <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png" />
+  <link rel="apple-touch-icon" sizes="120x120" href="icons/icon-120.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="ios_styles.css" />
+</head>
+<body class="ios-pwa">
+
+  <!-- ================= PRESTIGE HERO BANNER WITH MAMOSTA OMAR ================= -->
+  <header class="hero-banner">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <!-- Right (RTL Start): Mamosta Omar Studio Portrait Showcase -->
+      <div class="hero-portrait-stage">
+        <div class="portrait-arch" aria-hidden="true"></div>
+        <div class="portrait-ring" aria-hidden="true"></div>
+        <img
+          src="assets/mamosta_omar.png"
+          alt="مامۆستا عمر احمد خدر"
+          class="hero-mamosta-img"
+        />
+        <div class="portrait-tag">مامۆستا عمر احمد خدر</div>
+      </div>
+
+      <!-- Center: Main Title, Teacher Gift Signature & Curriculum Badges -->
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>وەشانی ئایفۆن و ئایپاد • بەرنامەی ٢٠٢٦–٢٠٢٧ • بێ تەرککراوەکان</span>
+        </div>
+
+        <h1 class="hero-title">
+          زمان و ئەدەبی کوردی <span class="hero-title-accent">12ی ئاسانکراو</span>
+        </h1>
+
+        <div class="hero-gift-bar">
+          <span class="gift-label">🎁 دیاری مامۆستا عمر احمد خدر</span>
+          <span class="gift-divider" aria-hidden="true"></span>
+          <button type="button" class="hero-phone" id="copyPhoneBtn" title="کلیک بکە بۆ پەیوەندی یان کۆپی">
+            <span class="phone-ico">📞</span>
+            <span>07504466708</span>
+          </button>
+        </div>
+
+        <div class="hero-pills">
+          <span class="pill"><span class="pill-dot em"></span>ڕێزمان: ٥٠ نمرە</span>
+          <span class="pill"><span class="pill-dot gold"></span>ئەدەب: ٤٠ نمرە</span>
+          <span class="pill"><span class="pill-dot ruby"></span>ڕەوانبێژی: ١٠ نمرە</span>
+          <span class="pill pill-accent">✅ ئۆفلاین لەسەر Home Screen</span>
+        </div>
+      </div>
+
+      <!-- Left (RTL End): Frosted Glass Command Dock -->
+      <div class="hero-command-dock">
+        <div class="search-box">
+          <span class="search-ico">🔍</span>
+          <input
+            type="search"
+            id="globalSearch"
+            placeholder="گەڕانی خێرا: شاعیر، یاسا، جێناو..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="dock-actions">
+          <button type="button" class="dock-btn dock-btn-gold" onclick="window._appGo && window._appGo('exam')">
+            📝 تاقیکردنەوەی ٥٠ پرسیاری
+          </button>
+          <button type="button" class="dock-btn" id="themeToggle">🌙 دۆخی شەو</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-gold-trim" aria-hidden="true"></div>
+  </header>
+
+  <!-- ================= FLOATING FROSTED NAVIGATION DOCK ================= -->
+  <nav class="nav-bar" aria-label="بەشەکانی ئەپ">
+    <div class="nav-inner" id="navBar">
+      <button class="nav-btn active" data-tab="home">🏠 ماڵەوە و ١٠٠</button>
+      <button class="nav-btn" data-tab="grammar">📘 ڕێزمان (٥٠)</button>
+      <button class="nav-btn" data-tab="lab">🧪 مەشقگە و پشکنەر</button>
+      <button class="nav-btn" data-tab="literature">📚 ئەدەب و شاعیران (٤٠)</button>
+      <button class="nav-btn" data-tab="rhetoric">🎨 ڕەوانبێژی (١٠)</button>
+      <button class="nav-btn" data-tab="radar">🎯 ڕاداری تەڵەکان</button>
+      <button class="nav-btn" data-tab="flashcards">🃏 کارتی Anki</button>
+      <button class="nav-btn" data-tab="exam">📝 تاقیکردنەوەی ٥٠ + سۆما</button>
+    </div>
+  </nav>
+
+  <!-- ================= SAFARI "ADD TO HOME SCREEN" SMART GUIDE (AUTO-HIDES IN STANDALONE MODE) ================= -->
+  <div class="ios-install-banner" id="iosInstallBanner" style="display:none;">
+    <div class="ios-install-inner">
+      <div class="ios-install-icon-wrap">
+        <img src="icons/icon-120.png" alt="ئایکۆن" class="ios-install-app-ico" />
+      </div>
+      <div class="ios-install-text">
+        <div class="ios-install-title">📲 زیادی بکە بۆ شاشەی سەرەکی ئایفۆن و ئایپاد (بێ ئینتەرنێت کار دەکات!)</div>
+        <div class="ios-install-steps">
+          <span><b>١.</b> لە خوارەوەی Safari کلیک لە دوگمەی <b>Share</b></span>
+          <svg class="ios-share-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
+          </svg>
+          <span>بکە ← <b>٢.</b> بڕۆ خوارەوە و <b>Add to Home Screen (زیادکردن بۆ شاشەی سەرەکی)</b> هەڵبژێرە ← <b>٣.</b> <b>Add</b> دابگرە.</span>
+        </div>
+      </div>
+      <button type="button" class="ios-install-close" id="dismissIosBanner" aria-label="داخستن">✖</button>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-wrap">
+    <div id="searchResultsBox" class="search-results" style="display:none;"></div>
+
+    <section id="tab-home" class="tab-panel active"></section>
+    <section id="tab-grammar" class="tab-panel"></section>
+    <section id="tab-lab" class="tab-panel"></section>
+    <section id="tab-literature" class="tab-panel"></section>
+    <section id="tab-rhetoric" class="tab-panel"></section>
+    <section id="tab-radar" class="tab-panel"></section>
+    <section id="tab-flashcards" class="tab-panel"></section>
+    <section id="tab-exam" class="tab-panel"></section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ================= NATIVE iOS BOTTOM TAB BAR (iPhone) ================= -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="گەشتیاری خێرای ئایفۆن">
+    <button type="button" class="mnav-btn active" data-tab="home"><span class="mnav-ico">🏠</span><span>ماڵەوە</span></button>
+    <button type="button" class="mnav-btn" data-tab="grammar"><span class="mnav-ico">📘</span><span>ڕێزمان</span></button>
+    <button type="button" class="mnav-btn" data-tab="literature"><span class="mnav-ico">📚</span><span>ئەدەب</span></button>
+    <button type="button" class="mnav-btn" data-tab="radar"><span class="mnav-ico">🎯</span><span>ڕادار</span></button>
+    <button type="button" class="mnav-btn" data-tab="exam"><span class="mnav-ico">📝</span><span>تاقیکردنەوە</span></button>
+  </nav>
+
+  <!-- Local Offline Modular Curriculum Datasets -->
+  <script src="data/grammar_data.js"></script>
+  <script src="data/literature_data.js"></script>
+  <script src="data/rhetoric_data.js"></script>
+  <script src="data/flashcards_and_radar.js"></script>
+  <script src="data/exam_50q_data.js"></script>
+  <script src="app.js"></script>
+  <script src="ios_pwa.js"></script>
+</body>
+</html>

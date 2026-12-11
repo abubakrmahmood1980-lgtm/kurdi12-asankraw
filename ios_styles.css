@@ -1,0 +1,137 @@
+/* ==========================================================================
+   iOS & iPadOS STANDALONE PWA POLISH LAYER (Safari + Home Screen Mode)
+   Notch / Dynamic Island Safe Areas, Apple Glass Blur & Touch Ergonomics
+   ========================================================================== */
+
+/* Seamless royal-emerald bleed behind iPhone Dynamic Island & Notch */
+body.ios-pwa {
+  background-color: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+.ios-pwa .hero-banner {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Apple WebKit glassmorphism support */
+.ios-pwa .nav-bar,
+.ios-pwa .mobile-bottom-nav,
+.ios-pwa .hero-command-dock,
+.ios-pwa .hero-gift-bar {
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+/* Prevent Safari iOS auto-zoom when tapping search input or dropdowns */
+@media (max-width: 1024px) {
+  .ios-pwa input[type="text"],
+  .ios-pwa input[type="search"],
+  .ios-pwa select {
+    font-size: 16px !important;
+  }
+}
+
+/* ================= SAFARI ADD-TO-HOME-SCREEN GUIDE BANNER ================= */
+.ios-install-banner {
+  max-width: 1420px;
+  margin: 14px auto 0;
+  padding: 0 26px;
+}
+
+.ios-install-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(11, 74, 64, 0.12) 0%, rgba(206, 149, 50, 0.16) 100%);
+  border: 1.5px solid rgba(206, 149, 50, 0.55);
+  box-shadow: var(--shadow-sm);
+}
+
+.ios-install-app-ico {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 4px 12px rgba(6, 45, 39, 0.22);
+  display: block;
+  flex-shrink: 0;
+}
+
+.ios-install-text { flex: 1; min-width: 0; }
+.ios-install-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--emerald);
+  margin-bottom: 3px;
+}
+body.dark .ios-install-title { color: var(--gold-bright); }
+
+.ios-install-steps {
+  font-size: 0.83rem;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.6;
+}
+
+.ios-share-svg {
+  color: #007AFF;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+body.dark .ios-share-svg { color: #5AC8FA; }
+
+.ios-install-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ================= iPadOS TABLET OPTIMIZATION (761px - 1180px) ================= */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .ios-pwa .hero-inner {
+    grid-template-columns: 184px minmax(0, 1fr);
+    padding: 14px 22px 0;
+    gap: 18px;
+  }
+  .ios-pwa .main-wrap {
+    padding: 20px 22px calc(44px + env(safe-area-inset-bottom, 0px));
+  }
+  .ios-pwa .nav-btn,
+  .ios-pwa .btn,
+  .ios-pwa .chip,
+  .ios-pwa .opt-btn {
+    min-height: 44px; /* Apple HIG minimum comfortable touch target */
+  }
+}
+
+/* ================= iPhone SAFE AREA & COMPACT INSTALL BANNER ================= */
+@media (max-width: 760px) {
+  .ios-install-banner {
+    margin-top: 10px;
+    padding: 0 12px;
+  }
+  .ios-install-inner {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .ios-install-app-ico { width: 40px; height: 40px; border-radius: 10px; }
+  .ios-install-title { font-size: 0.83rem; }
+  .ios-install-steps { font-size: 0.76rem; }
+
+  .ios-pwa .mobile-bottom-nav {
+    padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  .ios-pwa .mnav-btn { min-height: 46px; }
+}
